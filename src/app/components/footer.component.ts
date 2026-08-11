@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PORTFOLIO } from '../portfolio-data';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <footer class="footer">
       <div class="container footer__inner">
-        <a class="brand" href="#home">{{ data.name }}<span>.</span></a>
+        <a class="brand" routerLink="/" fragment="home">{{ data.name }}<span>.</span></a>
         <p class="footer__copy">© {{ year }} {{ data.fullName }}.</p>
-        <a href="#home" class="footer__top">Back to top ↑</a>
+        <a class="footer__top" (click)="toTop()">Back to top ↑</a>
       </div>
     </footer>
   `,
@@ -21,7 +23,7 @@ import { PORTFOLIO } from '../portfolio-data';
     .brand { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--ink); }
     .brand span { color: var(--blue); }
     .footer__copy { color: var(--ink-muted); font-size: .9rem; }
-    .footer__top { color: var(--blue); font-weight: 500; font-size: .9rem; }
+    .footer__top { color: var(--blue); font-weight: 500; font-size: .9rem; cursor: pointer; }
     .footer__top:hover { color: var(--blue-deep); }
     @media (max-width: 540px) { .footer__inner { justify-content: center; text-align: center; } }
   `],
@@ -29,4 +31,7 @@ import { PORTFOLIO } from '../portfolio-data';
 export class FooterComponent {
   data = PORTFOLIO;
   year = new Date().getFullYear();
+
+  // works on both the home page and the articles page
+  toTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 }

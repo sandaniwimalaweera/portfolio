@@ -10,7 +10,7 @@ import { PORTFOLIO } from '../portfolio-data';
         <div class="head">
           <span class="eyebrow">What I can do</span>
           <h2 class="section-title">Services</h2>
-          <p class="lead">How I can help bring your ideas to life — from idea to a shipped product.</p>
+          <p class="lead">How I can help bring your ideas to life - from idea to a shipped product.</p>
         </div>
 
         <div class="grid">
@@ -28,7 +28,7 @@ import { PORTFOLIO } from '../portfolio-data';
     .head { max-width: 620px; margin-bottom: 48px; }
 
     .grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
     }
 
     .card {

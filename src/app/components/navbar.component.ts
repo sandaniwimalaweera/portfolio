@@ -1,23 +1,28 @@
 import { Component, HostListener } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PORTFOLIO } from '../portfolio-data';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   template: `
     <header class="nav" [class.nav--scrolled]="scrolled">
       <div class="container nav__inner">
-        <a class="brand" href="#home">{{ data.name }}<span>.</span></a>
+        <a class="brand" routerLink="/" fragment="home">{{ data.name }}<span>.</span></a>
 
         <nav class="links" [class.links--open]="menuOpen">
-          <a href="#about"    (click)="close()">About</a>
-          <a href="#services" (click)="close()">Services</a>
-          <a href="#skills"   (click)="close()">Skills</a>
-          <a href="#projects" (click)="close()">Projects</a>
-          @if (data.experience.length || data.education.length) {
-            <a href="#experience" (click)="close()">Experience</a>
+          <a routerLink="/" fragment="about"    (click)="close()">About</a>
+          <a routerLink="/" fragment="services" (click)="close()">Services</a>
+          <a routerLink="/" fragment="skills"   (click)="close()">Skills</a>
+          <a routerLink="/" fragment="projects" (click)="close()">Projects</a>
+          @if (data.articles.length) {
+            <a routerLink="/articles" routerLinkActive="is-active" (click)="close()">Articles</a>
           }
-          <a href="#contact"  (click)="close()" class="links__cta">Contact</a>
+          @if (data.experience.length || data.education.length) {
+            <a routerLink="/" fragment="experience" (click)="close()">Experience</a>
+          }
+          <a routerLink="/" fragment="contact" (click)="close()" class="links__cta">Contact</a>
         </nav>
 
         <button class="burger" (click)="menuOpen = !menuOpen" aria-label="Menu">
@@ -54,6 +59,7 @@ import { PORTFOLIO } from '../portfolio-data';
       transition: color .2s ease; position: relative;
     }
     .links a:hover { color: var(--blue); }
+    .links a.is-active { color: var(--blue); font-weight: 600; }
     .links__cta {
       background: #fff; color: var(--blue) !important;
       border: 1px solid var(--blue);
